@@ -51,9 +51,7 @@ Failed backups and failed drills send a high-priority message. Successful runs s
 
 ## Sponsorship
 
-Keepwell is free software under the AGPL-3.0. Backup and restore stay free. If it keeps your household data recoverable, you can sponsor development on [GitHub Sponsors](https://github.com/sponsors/jecun).
-
-Before publishing under a different GitHub account, set that username in [`.github/FUNDING.yml`](.github/FUNDING.yml).
+Keepwell is free software under the AGPL-3.0. Backup and restore stay free. If it keeps your household data recoverable, you can sponsor development on [GitHub Sponsors](https://github.com/sponsors/jecundev).
 
 ## Development
 
