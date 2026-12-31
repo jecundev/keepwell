@@ -1,0 +1,48 @@
+{{template "head" .}}
+<section class="panel">
+  <h1>Protect something</h1>
+  <form method="post" action="/jobs/save" class="stack">
+    <input type="hidden" name="id" value="{{.Job.ID}}">
+    <label>Name <input type="text" name="name" value="{{.Job.Name}}" required></label>
+    <label>Recipe
+      <select name="recipe">
+        <option value="generic" {{if eq .Job.Recipe "generic"}}selected{{end}}>Folder</option>
+        <option value="immich" {{if eq .Job.Recipe "immich"}}selected{{end}}>Immich library</option>
+      </select>
+    </label>
+    <label>Folders to protect, one per line
+      <textarea name="paths" rows="4">{{range .Job.Paths}}{{.}}
+{{end}}</textarea>
+    </label>
+    <h2>Immich</h2>
+    <label>Upload location <input type="text" name="immich_upload" value="{{.Job.ImmichUpload}}" placeholder="/immich/upload"></label>
+    <label>Compose file <input type="text" name="immich_compose" value="{{.Job.ImmichCompose}}"></label>
+    <label>Env file <input type="text" name="immich_env" value="{{.Job.ImmichEnv}}"></label>
+    <label>Postgres container <input type="text" name="immich_pg_container" value="{{.Job.ImmichPGContainer}}" placeholder="immich_postgres"></label>
+    <label>Postgres user <input type="text" name="immich_pg_user" value="{{.Job.ImmichPGUser}}"></label>
+    <label>Postgres database <input type="text" name="immich_pg_database" value="{{.Job.ImmichPGDatabase}}"></label>
+    <h2>Schedule</h2>
+    <label>Nightly backup at <input type="time" name="backup_at" value="{{.Job.BackupAt}}"></label>
+    <label>Drill weekday
+      <select name="drill_weekday">
+        <option value="Sunday" {{if eq .Job.DrillWeekday "Sunday"}}selected{{end}}>Sunday</option>
+        <option value="Monday" {{if eq .Job.DrillWeekday "Monday"}}selected{{end}}>Monday</option>
+        <option value="Tuesday" {{if eq .Job.DrillWeekday "Tuesday"}}selected{{end}}>Tuesday</option>
+        <option value="Wednesday" {{if eq .Job.DrillWeekday "Wednesday"}}selected{{end}}>Wednesday</option>
+        <option value="Thursday" {{if eq .Job.DrillWeekday "Thursday"}}selected{{end}}>Thursday</option>
+        <option value="Friday" {{if eq .Job.DrillWeekday "Friday"}}selected{{end}}>Friday</option>
+        <option value="Saturday" {{if eq .Job.DrillWeekday "Saturday"}}selected{{end}}>Saturday</option>
+      </select>
+    </label>
+    <label>Drill at <input type="time" name="drill_at" value="{{.Job.DrillAt}}"></label>
+    <label class="check"><input type="checkbox" name="enabled" {{if .Job.Enabled}}checked{{end}}> Enabled</label>
+    <button type="submit">Save job</button>
+  </form>
+  {{if .Job.ID}}
+  <form method="post" action="/jobs/delete" class="danger">
+    <input type="hidden" name="id" value="{{.Job.ID}}">
+    <button type="submit">Delete job</button>
+  </form>
+  {{end}}
+</section>
+{{template "foot" .}}

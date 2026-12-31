@@ -1,0 +1,14 @@
+/bin/
+/dist/
+/data/
+/backups/
+/protected/
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+coverage.out
+/tmp/
+.env
+.cursor/
+.claude/

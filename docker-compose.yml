@@ -1,0 +1,21 @@
+services:
+  keepwell:
+    build: .
+    container_name: keepwell
+    ports:
+      - "8080:8080"
+    environment:
+      KEEPWELL_DATA: /var/lib/keepwell
+      KEEPWELL_LISTEN: ":8080"
+    volumes:
+      - keepwell-data:/var/lib/keepwell
+      - ./backups:/backups
+      # Mount every folder you want to protect. Keep the container paths
+      # stable, then point jobs at those paths.
+      - ./protected:/protected:ro
+      # Needed for Immich database dumps and scratch restore drills.
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  keepwell-data:

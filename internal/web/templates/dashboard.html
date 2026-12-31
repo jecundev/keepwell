@@ -1,0 +1,52 @@
+{{template "head" .}}
+<section class="hero {{.Overall}}">
+  <p class="eyebrow">Household status</p>
+  {{if eq .Overall "protected"}}
+    <h1>Protected</h1>
+    <p>Backups and restore drills are current.</p>
+  {{else if eq .Overall "failed"}}
+    <h1>Needs attention</h1>
+    <p>A backup or restore drill failed. Read the job notes below before you trust this copy.</p>
+  {{else if eq .Overall "setup"}}
+    <h1>Add the first job</h1>
+    <p>Keepwell is installed. Protect a folder or an Immich library next.</p>
+  {{else}}
+    <h1>Not fully proven</h1>
+    <p>A backup may exist, but a restore drill is missing or stale.</p>
+  {{end}}
+</section>
+
+{{if .Notice}}<p class="banner good">{{.Notice}}</p>{{end}}
+{{if .Error}}<p class="banner bad">{{.Error}}</p>{{end}}
+
+<div class="toolbar">
+  <a class="button" href="/jobs/new">Add a job</a>
+</div>
+
+{{range .Jobs}}
+<article class="job {{.State}}">
+  <header>
+    <h2>{{.Job.Name}}</h2>
+    <span class="pill">{{.State}}</span>
+  </header>
+  <p>{{.Advice}}</p>
+  <dl>
+    <div><dt>Recipe</dt><dd>{{.Job.Recipe}}</dd></div>
+    <div><dt>Last backup</dt><dd>{{runTime .LastBackup}} · {{runStatus .LastBackup}}</dd></div>
+    <div><dt>Last drill</dt><dd>{{runTime .LastDrill}} · {{runStatus .LastDrill}}</dd></div>
+  </dl>
+  {{if runMsg .LastBackup}}<p class="detail">{{runMsg .LastBackup}}</p>{{end}}
+  {{if runMsg .LastDrill}}<p class="detail">{{runMsg .LastDrill}}</p>{{end}}
+  <div class="actions">
+    <form method="post" action="/jobs/backup"><input type="hidden" name="id" value="{{.Job.ID}}"><button type="submit">Back up now</button></form>
+    <form method="post" action="/jobs/drill"><input type="hidden" name="id" value="{{.Job.ID}}"><button type="submit">Run restore drill</button></form>
+    <a class="button ghost" href="/jobs/new?id={{.Job.ID}}">Edit</a>
+    <form method="post" action="/jobs/restore" class="restore">
+      <input type="hidden" name="id" value="{{.Job.ID}}">
+      <input type="text" name="target" placeholder="Restore into folder" required>
+      <button type="submit">Restore</button>
+    </form>
+  </div>
+</article>
+{{end}}
+{{template "foot" .}}

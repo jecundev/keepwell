@@ -1,0 +1,31 @@
+{{template "head" .}}
+<section class="panel">
+  <h1>Set up Keepwell</h1>
+  <p>This box will encrypt backups with a password you choose. Write that password on the recovery card and keep the card away from the server.</p>
+  {{if .Error}}<p class="banner bad">{{.Error}}</p>{{end}}
+  <form method="post" action="/setup" class="stack">
+    <label>Admin password for this page
+      <input type="password" name="admin_password" minlength="8" required>
+    </label>
+    <label>Backup encryption password
+      <input type="password" name="restic_password" minlength="8" required>
+    </label>
+    <label>Local backup folder
+      <input type="text" name="local_repo" value="/backups/keepwell" required>
+    </label>
+    <h2>Offsite copy (optional)</h2>
+    <p>S3-compatible storage such as Backblaze B2. Leave blank to keep a local copy only.</p>
+    <label>Endpoint <input type="text" name="s3_endpoint" placeholder="https://s3.us-west-004.backblazeb2.com"></label>
+    <label>Bucket <input type="text" name="s3_bucket"></label>
+    <label>Access key <input type="text" name="s3_access_key"></label>
+    <label>Secret key <input type="password" name="s3_secret_key"></label>
+    <label>Region <input type="text" name="s3_region" value="us-east-1"></label>
+    <h2>Alerts (optional)</h2>
+    <label>ntfy URL <input type="text" name="ntfy_url" placeholder="https://ntfy.sh/your-topic"></label>
+    <label>Gotify URL <input type="text" name="gotify_url"></label>
+    <label>Gotify token <input type="password" name="gotify_token"></label>
+    <label>Webhook URL <input type="text" name="webhook_url"></label>
+    <button type="submit">Save and continue</button>
+  </form>
+</section>
+{{template "foot" .}}

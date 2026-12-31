@@ -1,0 +1,9 @@
+.git
+.gitignore
+data
+bin
+dist
+*.md
+.cursor
+.claude
+coverage.out
