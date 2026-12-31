@@ -1,0 +1,12 @@
+{{template "head" .}}
+<section class="panel narrow">
+  <h1>Sign in</h1>
+  {{if .Error}}<p class="banner bad">{{.Error}}</p>{{end}}
+  <form method="post" action="/login" class="stack">
+    <label>Admin password
+      <input type="password" name="admin_password" required>
+    </label>
+    <button type="submit">Open Keepwell</button>
+  </form>
+</section>
+{{template "foot" .}}

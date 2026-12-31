@@ -1,0 +1,24 @@
+{{template "head" .}}
+<section class="panel">
+  <h1>History</h1>
+  <table>
+    <thead><tr><th>When</th><th>Job</th><th>Kind</th><th>Status</th><th>Message</th></tr></thead>
+    <tbody>
+    {{range .Runs}}
+      <tr class="{{.Status}}">
+        <td class="when">
+          <span class="when-date">{{fmtDate .StartedAt}}</span>
+          {{if not .StartedAt.IsZero}}<span class="when-time">{{fmtClock .StartedAt}}</span>{{end}}
+        </td>
+        <td>{{.JobName}}</td>
+        <td>{{.Kind}}</td>
+        <td>{{.Status}}</td>
+        <td>{{.Message}}</td>
+      </tr>
+    {{else}}
+      <tr><td colspan="5">No runs yet.</td></tr>
+    {{end}}
+    </tbody>
+  </table>
+</section>
+{{template "foot" .}}

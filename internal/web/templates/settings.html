@@ -1,0 +1,26 @@
+{{template "head" .}}
+<section class="panel">
+  <h1>Settings</h1>
+  {{if .Notice}}<p class="banner good">{{.Notice}}</p>{{end}}
+  <form method="post" action="/settings" class="stack">
+    <label>Local backup folder <input type="text" name="local_repo" value="{{.Settings.LocalRepo}}" required></label>
+    <label>New backup password <input type="password" name="restic_password" placeholder="Leave blank to keep the current password"></label>
+    <h2>Retention</h2>
+    <label>Keep daily snapshots <input type="number" min="1" name="keep_daily" value="{{.Settings.KeepDaily}}"></label>
+    <label>Keep weekly snapshots <input type="number" min="1" name="keep_weekly" value="{{.Settings.KeepWeekly}}"></label>
+    <label>Keep monthly snapshots <input type="number" min="1" name="keep_monthly" value="{{.Settings.KeepMonthly}}"></label>
+    <h2>Offsite copy</h2>
+    <label>Endpoint <input type="text" name="s3_endpoint" value="{{.Settings.S3Endpoint}}"></label>
+    <label>Bucket <input type="text" name="s3_bucket" value="{{.Settings.S3Bucket}}"></label>
+    <label>Access key <input type="text" name="s3_access_key" value="{{.Settings.S3AccessKey}}"></label>
+    <label>Secret key <input type="password" name="s3_secret_key" placeholder="Leave blank to keep the current key"></label>
+    <label>Region <input type="text" name="s3_region" value="{{.Settings.S3Region}}"></label>
+    <h2>Alerts</h2>
+    <label>ntfy URL <input type="text" name="ntfy_url" value="{{.Settings.NtfyURL}}"></label>
+    <label>Gotify URL <input type="text" name="gotify_url" value="{{.Settings.GotifyURL}}"></label>
+    <label>Gotify token <input type="password" name="gotify_token" placeholder="Leave blank to keep the current token"></label>
+    <label>Webhook URL <input type="text" name="webhook_url" value="{{.Settings.WebhookURL}}"></label>
+    <button type="submit">Save settings</button>
+  </form>
+</section>
+{{template "foot" .}}

@@ -1,0 +1,28 @@
+{{define "head"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}}</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Keepwell</a>
+    <nav>
+      <a href="/">Status</a>
+      <a href="/history">History</a>
+      <a href="/settings">Settings</a>
+      <a href="/logout">Sign out</a>
+    </nav>
+  </header>
+  <main>
+{{end}}
+
+{{define "foot"}}
+  </main>
+  <footer>Keepwell is free software under the AGPL-3.0. Encrypted household backups with restore drills. Recovery notes belong on paper, not only on this server. Source: this repository.</footer>
+</body>
+</html>
+{{end}}
